@@ -1,4 +1,4 @@
-**Whole Genome Assembly of Durian zibethinus**
+``**Whole Genome Assembly of Durian zibethinus**``
 
 Welcome to SanthoshRajakumar's Genome-Analysis wiki! Here, you'll see the efforts I've made to reproduce certain findings from the study titled "The draft genome of tropical fruit durian (Durio zibethinus)". The wiki consists of the following parts:
 
