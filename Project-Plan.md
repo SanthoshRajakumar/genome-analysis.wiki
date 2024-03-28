@@ -12,7 +12,7 @@ The goal is to replicate the study "The draft genome of tropical fruit durian (D
 
 Get a better understanding of how to use bioinformatic tools and when to apply them.
 
-The goal is to learn how to process and interpret genetic data, with a keen interest in investigating the durian fruit's distinctive traits through transcriptomic analysis, and to get biologically interpretable results that are similar to the results from the paper particularly regarding gene expression differences between fruit and non-fruit parts of the Durio zibethinus Musang King cultivar.
+The goal is to learn how to process and interpret genetic data, with a keen interest in investigating the durian fruit's distinctive traits through transcriptomic analysis, and to get biologically interpretable results that are similar to the results from the paper like regarding gene expression differences between fruit and non-fruit parts of the Durio zibethinus Musang King cultivar.
 
 Scaffold 6 will be used for this project.
 
