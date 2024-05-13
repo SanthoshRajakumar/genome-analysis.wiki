@@ -42,6 +42,7 @@ Untrimmed
 SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz - aril 
 
 **Pre processing and Quality Controls**
+**FastQC**
 
 I worked on the untrimmed DNA and trimmed RNAseq data called Scaffold06 and I created soft links to my home folder /home/sara1634/genome-analysis
 
@@ -61,3 +62,31 @@ The FastQC of the untrimmed file provides several insights into the quality of t
 FIGURE2:FastQC report after trimming
 
 The preprocessing using trimmomatic performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data. 
+
+
+
+**Quast**
+
+Quast was used for testing the quality of the assembled scaffold. The direct output for running Quast on the assembled scaffold before and after correction with Pilon can be seen below:
+
+![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/af2b0952-c571-4266-92d2-3f816e0e4a7b)
+
+FIGURE3- Quast report before pilon correction
+
+This assembly have a good level of continuity and coverage, evidenced by a high N50 and a large largest contig, along with having no gaps and mismatches. Presence of several smaller contigs (as inferred from the total number of 537 contigs) suggests there might still be areas of the genome that are less well assembled. 
+
+![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/1646dc15-113c-4bb9-878f-8592a3c006ec)
+
+FIGURE3- Quast report before pilon correction
+
+This figure depicts that the assembly has good continuity with apt N50 and L75 values, alongside the presence of a very large contig, suggesting contiguity.The total length being close to the expected genome size suggests good coverage of the genome.
+Despite the presence of large contigs, the relatively high total number of contigs (537) suggests there may still be room to reduce fragmentation.
+
+The second Quast report shows very similar metrics to the first, with minor adjustments in total length and N50 which is due to the pilon correction.The stability in key metrics like the number of contigs, L75, and the size of the largest contig suggest that the overall architecture of the assembly has not changed significantly.
+Both assemblies appear to be of high quality, with large contigs, good coverage, and high accuracy as indicated by the lack of mismatches.
+The cummulative plot shows that we have very few long contigs that make up a large amount of the the assembly and a lot of short contigs . The reason for this can be due to specific regions containing a lot of repetitive sequences.
+
+
+
+
+
