@@ -63,14 +63,11 @@ FIGURE2:FastQC report after trimming
 
 The preprocessing using trimmomatic performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data. 
 
+
 **Flye**
 
 Flye is a de novo assembler for long reads (PacBio and Nanopore). It can be used on any genome, from small bacterial genomes to large eukaryotic genome assemblies.Flye is designed to assemble large genomes by producing high-quality contiguous sequences. Flye operates through several stages, including error correction, disjoint assembly, and repeat resolution to achieve consensus sequences.
 I chose the Flye assembler for its robust handling of long reads and its specialized algorithms for resolving repetitive regions. Flye's ability to construct accurate and contiguous assemblies from long reads makes it ideal for complex genomes. Moreover, Flye automatically manages computational resources, efficiently scaling to use available resources, which ensures optimal use of hardware during the assembly process.
-
-Assembly with Flye
-The input to Flye was the long-read data corrected preliminarily by a third-party tool, which I provided in FASTQ format. This preprocessing step enhances the accuracy of the assembly by reducing the inherent noise in single-molecule sequencing data.
-
 
 The shell script that I ran for flye assembly is in the code section of this git with the name 'flye_script.sh' and the main command for running the command is as below:
 
@@ -78,11 +75,6 @@ flye --pacbio-raw /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/pacbio
 --genome-size 30m \
 --out-dir /home/sara1634/genome-analysis/results/flye_results \
 --threads 4
-
-
-
-
-
 
 
 **Quast**
@@ -106,7 +98,19 @@ The second Quast report shows very similar metrics to the first, with minor adju
 Both assemblies appear to be of high quality, with large contigs, good coverage, and high accuracy as indicated by the lack of mismatches.
 The cummulative plot shows that we have very few long contigs that make up a large amount of the the assembly and a lot of short contigs . The reason for this can be due to specific regions containing a lot of repetitive sequences.
 
+**BWA**
 
+After the assembly the software BWA was used to align the Illumina reads to the PacBio assembly. The assembly file was indexed. It is a software package that maps low-divergent sequences to a much larger reference genome that it has built in. It outputs alignment in sam format which is read by samtools.
+
+The following is my BWA command: bwa index /home/sara1634/genome-analysis/results/flye_results/assembly.fasta
+
+bwa mem /home/sara1634/genome-analysis/results/flye_results/assembly.fasta \
+/home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz \
+/home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz > /home/sara1634/genome-analysis/results/bwa_results/bwa_mapping_scaffold6.sam
+
+I gave in the PacBio contigs and Illumina files all in FASTQ format as input to the BWA aligner.
+
+Then I tried to improve the genome assembly even better using the Pilon software. It helped me polish my assembly (Figure 3.1 and 3.2) which is what Pilon specializes in. Pilon is great when it comes to improvement of de novo assemblies. It corrected my genome assembly by detecting variants of multiple sizes including large insertions and deletions that could have prevailing. The Pilon bash code resides in the pilon_scaffold6.sh file in the 'Code' section.
 
 
 
