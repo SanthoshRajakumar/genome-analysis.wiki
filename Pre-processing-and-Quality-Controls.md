@@ -63,16 +63,23 @@ FIGURE2:FastQC report after trimming
 
 The preprocessing using trimmomatic performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data. 
 
-Flye is a de novo assembler for long reads (PacBio and Nanopore). It can be
-used on any genome, from small bacterial genomes to large eukaryotic
-genome assemblies.
-I used Canu assembler which specializes in assembling PacBio sequences. It operates in three phases: correction, trimming and assembly. The correction phase includes improving the accuracy of bases in reads, the trimming phase trim reads to the portion that appears to be high-quality sequence, removing suspicious regions and the assembly phase orderr the reads into contigs, generate consensus sequences and create graphs of alternate paths. The input to canu was the Illumina corrected PacBio reads (Figure 2) that I gave in FASTQ format. The reason why I chose canu assembly is because it auto-detects computational resources and scales itself to fit, using all of the resources available and this made it reasonable for the size of my assembly.
+**Flye**
 
-The shell script that I ran for canu assembly is in the code section of this git with the name 'canu_scaffold6.sh' and the main command for running command is as below:
+Flye is a de novo assembler for long reads (PacBio and Nanopore). It can be used on any genome, from small bacterial genomes to large eukaryotic genome assemblies.Flye is designed to assemble large genomes by producing high-quality contiguous sequences. Flye operates through several stages, including error correction, disjoint assembly, and repeat resolution to achieve consensus sequences.
+I chose the Flye assembler for its robust handling of long reads and its specialized algorithms for resolving repetitive regions. Flye's ability to construct accurate and contiguous assemblies from long reads makes it ideal for complex genomes. Moreover, Flye automatically manages computational resources, efficiently scaling to use available resources, which ensures optimal use of hardware during the assembly process.
 
-canu -p pacbio_assembly_scaffold6_190423 -d /home/yuvarani/genomeanalysis/pacbio/pacbio_results/pacbio_assembly_scaffold6_190423 genomeSize=30M -pacbio-raw /home/yuvarani/genomeanalysis/pacbio/pacbio_scaffold6_rawdata.fq.gz
+Assembly with Flye
+The input to Flye was the long-read data corrected preliminarily by a third-party tool, which I provided in FASTQ format. This preprocessing step enhances the accuracy of the assembly by reducing the inherent noise in single-molecule sequencing data.
 
-All the results and corresponding screenshots are in the "Results" page.
+
+The shell script that I ran for flye assembly is in the code section of this git with the name 'flye_script.sh' and the main command for running the command is as below:
+
+flye --pacbio-raw /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/pacbio_data/SRR6037732_scaffold_06.fq.gz \
+--genome-size 30m \
+--out-dir /home/sara1634/genome-analysis/results/flye_results \
+--threads 4
+
+
 
 
 
