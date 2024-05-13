@@ -42,12 +42,13 @@ Untrimmed
 SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz - aril 
 
 
-the RNA-seq reads that had been provided had already been trimmed. The quality of this was assessed before trimming with FastQC: 
+From the transcriptome data, there are untrimmed and trimmed.The trimmed reads that had been provided had already been trimmed. The quality of the untrimmed data was assessed before trimming with FastQC: 
 ![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/2488ee42-c995-45d3-92aa-73bd2f3e0d5b)
-The FastQC of the untrimmed file provides several insights into the quality of the sequencing data. The sequencing run has produced a high volume of data with generally good quality, but we can see that at the ends of the reads is where the quality diminishes, where there is a high possibility of Illumina adapters.
+
+The FastQC of the untrimmed file provides several insights into the quality of the sequencing data. The sequencing run has produced a high volume of data with generally good quality, but we can see that at the ends of the reads, the quality diminishes, and there is a high possibility of Illumina adapters.
 
 
 
 
 ![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/e020b90e-0de1-48b7-b47f-b15b50038cf5)
-The preprocessing performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data.. 
+The preprocessing using trimmomatic performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data. 
