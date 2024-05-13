@@ -100,7 +100,7 @@ The cummulative plot shows that we have very few long contigs that make up a lar
 
 **BWA**
 
-After the assembly the software BWA was used to align the Illumina reads to the PacBio assembly. The assembly file was indexed. It is a software package that maps low-divergent sequences to a much larger reference genome that it has built in. It outputs alignment in sam format which is read by samtools.
+After the assembly the software BWA was used to align the Illumina reads to the PacBio assembly. The assembly file was indexed. It is a software package that maps low-divergent sequences to a much larger reference genome that it has built in. It outputs alignment in sam format which is read by samtools.I gave in the PacBio contigs and Illumina files all in FASTQ format as input to the BWA aligner.
 
 The following is my BWA command: bwa index /home/sara1634/genome-analysis/results/flye_results/assembly.fasta
 
@@ -108,9 +108,7 @@ bwa mem /home/sara1634/genome-analysis/results/flye_results/assembly.fasta \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz > /home/sara1634/genome-analysis/results/bwa_results/bwa_mapping_scaffold6.sam
 
-I gave in the PacBio contigs and Illumina files all in FASTQ format as input to the BWA aligner.
 
-Then I tried to improve the genome assembly even better using the Pilon software. It helped me polish my assembly (Figure 3.1 and 3.2) which is what Pilon specializes in. Pilon is great when it comes to improvement of de novo assemblies. It corrected my genome assembly by detecting variants of multiple sizes including large insertions and deletions that could have prevailing. The Pilon bash code resides in the pilon_scaffold6.sh file in the 'Code' section.
 
 
 
