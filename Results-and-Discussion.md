@@ -110,6 +110,26 @@ bwa mem /home/sara1634/genome-analysis/results/flye_results/assembly.fasta \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz > /home/sara1634/genome-analysis/results/bwa_results/bwa_mapping_scaffold6.sam
 
+**Pilon**
+
+The program Pilon was used for correction of the assembly.Pilon helps polish the assembly. Pilon is great when it comes to improvement of de novo assemblies. It corrected my genome assembly by detecting variants of multiple sizes including large insertions and deletions that could have prevailing. The Pilon bash code resides in the pilon_scaffold6.sh file in the 'Code' section.
+
+ For this, the .sam file from the BWA output had to be converted to .bam which  was done by loading the module samtools and running following command.
+
+Command for .sam to .bam: - samtools view -S -b bwa_alignment.sam > bwa_alignment.bam
+
+After this, the alignments were sorted and indexed using the module samtools and following commands.
+
+Command for sorting: - samtools sort bwa_alignment.bam -o bwa_alignment.sorted.bam
+
+Command for indexing: - samtools index bwa_alignment.sorted.bam
+
+After this the file was ready to be used in Pilon. The Pilon program was run using parameters --diploid and threads --4.
+
+The program was run using 4 cores and took 29min. The batch script for the run can be found under "code" and then "batch_scripts" in this GitHub.
+
+
+
 
 
 
