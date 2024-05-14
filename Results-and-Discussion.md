@@ -66,7 +66,7 @@ The preprocessing using trimmomatic performed on the data appears to be effectiv
 
 **Flye**
 
-Flye is a de novo assembler for long reads (PacBio and Nanopore). It can be used on any genome, from small bacterial genomes to large eukaryotic genome assemblies.Flye is designed to assemble large genomes by producing high-quality contiguous sequences. Flye operates through several stages, including error correction, disjoint assembly, and repeat resolution to achieve consensus sequences.
+The assembly was carried out with software called Flye. Flye is a de novo assembler for long reads (PacBio and Nanopore). It can be used on any genome, from small bacterial genomes to large eukaryotic genome assemblies.Flye is designed to assemble large genomes by producing high-quality contiguous sequences. Flye operates through several stages, including error correction, disjoint assembly, and repeat resolution to achieve consensus sequences.
 I chose the Flye assembler for its robust handling of long reads and its specialized algorithms for resolving repetitive regions. Flye's ability to construct accurate and contiguous assemblies from long reads makes it ideal for complex genomes. Moreover, Flye automatically manages computational resources, efficiently scaling to use available resources, which ensures optimal use of hardware during the assembly process.
 
 The shell script that I ran for flye assembly is in the code section of this git with the name 'flye_script.sh' and the main command for running the command is as below:
