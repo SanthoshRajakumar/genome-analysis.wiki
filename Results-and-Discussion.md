@@ -1,8 +1,19 @@
+
+
+
+**Overview of the project**
+
+The goal is to replicate the study "The draft genome of tropical fruit durian (Durio zibethinus)" focusing on understanding the genetic makeup of the durian fruit, which is significant due to its economic impact in China and Southeast Asia.
+
+Interpret genetic data, with a keen interest in investigating the durian fruit's distinctive traits through transcriptomic analysis, and to get biologically interpretable results that are similar to the results from the paper, like regarding gene expression differences between fruit and non-fruit parts of the Durio zibethinus Musang King cultivar.
+
+Here in this the pipeline results and discussion section, the results from the analyses performed in the pipeline, as well as a discussion of said results, are documented. The notable results, that will be shown and discussed here are:
+
 # Data
 
-**Data provided**
+These are the data provided
 
-Illumina_data: - paired/unpaired,forword/backword(Musang King fruit stalk)
+Illumina_data: 
 
 SRR6058604_scaffold_06.1P.fastq.gz
 
@@ -13,7 +24,7 @@ SRR6058604_scaffold_06.2P.fastq.gz
 SRR6058604_scaffold_06.2U.fastq.gz
 
 
-pacbio_data: - Musang King fruit stalk
+pacbio_data: - 
 
 SRR6037732_scaffold_06.fq.gz
 
@@ -42,11 +53,20 @@ Untrimmed
 
 SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz - aril 
 
+Type of data
+
+Genomic data: For the genome assembly, PacBio reads together with Illumina reads were used. The samples for this were taken from the stems of the durian fruit. Transcriptomic data: The transcription analysis was made from Illumina reads of RNA samples taken from fruit aril, root, stem and leaves.
+
 # **Pre processing and Quality Controls**
 
-**FastQC**
+**FastQC and Trimmomatic**
 
-I worked on the untrimmed DNA and trimmed RNAseq data called Scaffold06 and I created soft links to my home folder /home/sara1634/genome-analysis.
+In this project, I worked in Scaffold 06, and I created soft links to my home folder, /home/sara1634/genome-analysis.
+The first step was to check the quality of the sequence read data that we got from sequencing technologies such as Illumina and Pacbio.
+so I used tools like Trimmomatic and FastQC.
+
+Trimmomatic is a fast, multithreaded command line tool that is used to trim and crop Illumina (FASTQ) data as well as remove adapters.
+FASTQC is a software tool which provides the report about the quality of the raw data which is obtained from the sequencing technologies
 From the transcriptome data, there are untrimmed and trimmed data.The trimmed reads that had been provided had already been trimmed. The quality of the untrimmed data was assessed before trimming with FastQC: 
 
 ![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/2488ee42-c995-45d3-92aa-73bd2f3e0d5b)
