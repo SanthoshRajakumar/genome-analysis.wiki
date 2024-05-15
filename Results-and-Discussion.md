@@ -63,7 +63,7 @@ FIGURE2:FastQC report after trimming
 
 The preprocessing using trimmomatic performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data. 
 
-#Assembly
+## Assembly
 
 **Flye**
 
