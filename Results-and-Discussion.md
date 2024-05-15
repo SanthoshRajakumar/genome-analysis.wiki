@@ -208,18 +208,18 @@ Figure 7 - Example of Htseq output
 
 
 ### Differential Expression Analysis
+
 **Differential Expression Analysis-DESeq2**
-Deseq2 is a package in R that was used to extract statistical components from the result of Htseq to be able to visualize the differential expression in tissue types and specific durian varieties, especially fruiting (aril) and non-fruiting (leaf, root, stem) tissues. The package was used to perform differential expression analysis, use principal component analysis (PCA) and heat maps for all genes. The R script for running Deseq2 can be found under 'code' on this GitHub.
+
+Deseq2 is a package in R that was used to visualize the differential expression in tissue types and specific durian varieties, especially fruiting (aril) and non-fruiting (leaf, root, stem) tissues. The package was used to perform differential expression analysis, principal component analysis (PCA), and heat maps for all genes. The R script for running Deseq2 can be found under 'code' on this GitHub.
 
 ![heatmap](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/d088a9a4-4297-4e35-9ca0-dd78c14ef6f0)
 
-The analysis was centered around exploring the expression patterns of the top 20 most expressed genes, visualized through a heatmap. This approach provides insights into gene functions related to different tissue types and specific durian varieties.The depth of the color shows how over or underexpressed the gene is, where red is over and blue is under, which means that white is average.  It's clear that there are some genes that are highly expressed in aril, and not in the other plant parts, also the other way around.
+The analysis was to explore the expression patterns of the top 20 most expressed genes, visualized through a heatmap. The depth of the color shows how highly or poorly expressed the gene is, where red is highly expressed and blue is underexpressed.  It's clear that there are some genes that are highly expressed in aril and not in the other plant parts, or the other way around.
 
-The heat map shows strong differences in expression between fruit and non-fruit tissues. This is self-explanatory; as an aril, the fruit part has very different catabolic pathways and comes later in the plant growth cycle. All models correspond to an annotated gene.
+One gene that caught my eye was g475, which was very highly expressed in MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. 
 
-One gene that drew my attention was g475, which was very highly expressed in MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. 
-
-A possible reason for this could be that some of the functional annotations found on NCBI could be wrong. Many of these annotations also said that it coded for "like"-function to what was thought so probably there is a lot more interesting to be discovered in the functional annotating part.
+Many of these annotations also said that it coded for "like"-function to what was thought so probably there is a lot more interesting to be discovered in the functional annotating part.
 
 PCA
 
@@ -228,20 +228,37 @@ PCA
 Principal Component Analysis (PCA) was used to explore the variation in gene expression across different tissues in different varieties of durian, namely Musang King and Monthong. PCA reduces the dimensionality of large data and retains the most significant variance to identify patterns. Each point on the plot corresponds to a specific tissue sample, with its position determined by the first two principal components (PC1 and PC2), which tells about the major variances in the data.
 
 PC1 explains 65% of the variance, capturing the major differences among the samples. PC2 accounts for 22% of the variance.
-Both aril samples, Musang King Aril and Monthong Aril (red and blue dots), are separated along PC1 from leaf, root and stem, which indicates there is unique expression of genes in the arils compared to other tissues.
+Both aril samples, Musang King Aril and Monthong Aril (red and blue dots), are separated along PC1 from leaf, root, and stem, which indicates there is unique expression of genes in the arils compared to other tissues.
 
-Musang king non-fruit tissues, i.e. (leaf, root, stem)-(green, orange, and purple dots) cluster closer together depicting more similar gene expression profiles. However, they are along PC2, indicating differences in gene expression that could be related to their specific functions and environments.
+Musang king non-fruit tissues, i.e. (leaf, root, stem)-(green, orange, and purple dots), cluster closer together, depicting more similar gene expression profiles. However, they are along PC2, indicating differences in gene expression that could be related to their specific functions and environments.
 
 
-There is a clear difference between the arils and the other tissues, which explains the significant metabolic and developmental differences between these tissue types. For example, genes involved in fruit development, aroma synthesis, and ripening could be driving the distinct clustering of the aril samples.
-The spread along PC2, particularly among the non-fruit tissues, might reflect gene expression differences related to specific physiological roles, such as photosynthesis in leaves, nutrient absorption in roots, and structural functions in stems.
-Potential for Further Research:
+There is a clear difference between the arils and the other tissues, which explains the significant metabolic and developmental differences between these tissue types. What I interpret is that aril sample genes are involved in fruit development, aroma synthesis, and ripening.
 
-The PCA suggests specific genes or pathways that may be active exclusively in the aril tissues, which could be linked to traits like the unique flavor and aroma of Durian fruits. Investigating these genes could provide insights into the biochemical pathways that contribute to these important traits.
-The variability observed in Monthong aril samples invites further investigation into potential subtypes or phenotypic variations within this variety that could affect fruit quality and commercial value.
+Among the non-fruit tissues, gene expression differences are due to specific roles, such as photosynthesis in leaves, nutrient absorption in roots, and structural functions in stems.
 
-VOLCANO PLOT
+The PCA suggests specific genes may be active exclusively in the aril tissues. Researching these genes and pathways related to them can give us some more information about durian.
+
+
+**VOLCANO PLOT**
+
+The ggplot2 package is used to create a volcano plot. volcano plot is a useful graphical method for displaying statistical significance (-log10 p-value) against the magnitude of change (log2 fold change)
+
+For the volcano plot, results from DESeq2 are extracted and used to compare 'fruit' versus 'non-fruit' tissues.
+Points on the plot represent individual genes, with their positions determined by: The x-axis shows the log2 fold change, which indicates the degree of upregulation or downregulation,where greater than 0 indicates upregulation,less than 0 indicates downregulation.
+Values close to 0 suggest no change in expression. The y-axis shows the negative logarithm (base 10) of the p-value, indicating the significance of the gene expression difference.
+
+Red points represent genes that are not statistically significant.
+Blue points represent genes that are statistically significant.
+Gray points (labeled NA) 
+
+In the upper right quadrant, these genes show both a high degree of upregulation and strong statistical significance.
+In the upper left quadrant, these genes are both significantly downregulated and statistically significant.
+The red points, near zero, indicate genes that do not differ significantly.
+
+Genes that appear on the far right and far left indicate large upregulation and downregulation, respectively. these genes could be the important ones that are responsible for the unique characteristics (taste,smell) of the aril (fruit durian).These genes might be prime candidates for further research. 
 
 ![VOLACNO](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/73b8a564-4e1e-4519-82fd-4925f4f8df52)
 
+Figure - volcano plot shows the difference in expression between Aril and Leaf-Stem-Root data, where Aril is the fruit part and non-fruit (the leaf, stem and root)
 
