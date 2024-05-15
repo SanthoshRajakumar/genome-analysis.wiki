@@ -42,7 +42,7 @@ Untrimmed
 
 SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz - aril 
 
-## **Pre processing and Quality Controls**
+# **Pre processing and Quality Controls**
 
 **FastQC**
 
@@ -63,7 +63,7 @@ FIGURE2:FastQC report after trimming
 
 The preprocessing using trimmomatic performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data. 
 
-## Assembly
+# Assembly
 
 **Flye**
 
@@ -79,7 +79,7 @@ flye --pacbio-raw /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/pacbio
 
 ### Alignment and assembly improvement
 
-#Alignment
+## Alignment
 **BWA**
 
 After the assembly the software BWA was used to align the Illumina reads to the PacBio assembly. The assembly file was indexed. It is a software package that maps low-divergent sequences to a much larger reference genome that it has built in. BWA outputs alignment in sam format.I gave in the PacBio contigs and Illumina files all in FASTQ format as input to the BWA aligner.
@@ -92,7 +92,7 @@ bwa mem /home/sara1634/genome-analysis/results/flye_results/assembly.fasta \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz > /home/sara1634/genome-analysis/results/bwa_results/bwa_mapping_scaffold6.sam
 
-#### Assembly improvement
+## Assembly improvement
 **Pilon**
 
 The program Pilon was used for correction of the assembly.Pilon helps polish the assembly. It corrected my genome assembly by detecting variants of multiple sizes including large insertions and deletions that could have prevailing. The Pilon bash code is in the pilon_script.sh file in the 'Code' section.
@@ -134,7 +134,7 @@ Despite the presence of large contigs, the relatively high total number of conti
 The second Quast report shows very similar metrics to the first, with minor adjustments in total length and N50 which is due to the pilon correction.The stability in key metrics like the number of contigs, L75, and the size of the largest contig suggest that the overall architecture of the assembly has not changed significantly.
 Both assemblies appear to be of high quality, with large contigs, good coverage, and high accuracy, as indicated by the lack of mismatches.
 The cummulative plot shows that we have very few long contigs that make up a large amount of the assembly and a lot of short contigs . The reason for this can be due to specific regions containing a lot of repetitive sequences.
-#Masking
+## Masking
 **RepeatMasker**
 
 RepeatMasker is a program that screens DNA sequences and detects repeats and low complexity regions. In order to predict genes accurately in a novel genome, the genome should be masked for repeats. There are two types of masking on DNA sequences, softmasking (i.e. putting repeat regions into lowercase letters and all other regions into uppercase letters) and hardmasking (i.e. replacing letters in repetitive regions by the letter N for an unknown nucleotide). 
@@ -143,7 +143,7 @@ I ran repeatmasker for masking repeats with the following command: RepeatMasker 
 
 The repeatmasker bash code is in the repeat_masker_script.sh file in the 'Code' section.
 
-#Mapping
+## Mapping
 **STAR**
 
 STAR Spliced Transcripts Alignment to a Reference (STAR) is a highly efficient RNA-seq read mapper. It detects splice-junctions between exons and fusion reads.STAR is particularly effective at discovering splice junctions without relying on gene model annotations, making it useful for studies in non-model organisms or novel transcript discovery.STAR utilizes an advanced algorithm that combines a seed-and-extend approach with a fast and memory-efficient mapping process. 
@@ -157,7 +157,7 @@ STAR --runThreadN 6 \
      --genomeSAindexNbases 11 
 
 
-#Annotation
+### Annotation
 **Braker**
 Annotation is done to figure out the function of our genes. 
 I implemented the BRAKER gene prediction pipeline to annotate a novel genome using a combination of RNA-seq data and a reference genome assembly. It integrates GeneMark-ET and AUGUSTUS, which efficiently utilize both data.
@@ -166,7 +166,7 @@ To run BRAKER effectively on the UPPMAX cluster, I configured a batch script, wh
 Using BRAKER allowed me to produce a detailed and reliable set of gene annotations for the durian genome. The output from BRAKER has paved the way for further analyses, including protein function prediction.
 
 
-#Functional annotation
+### Functional annotation
 **eggNOGmapper**
 
 I employed the EggNOG-mapper tool for functional annotation of protein sequences derived from the BRAKER gene prediction results. EggNOG-mapper is a rapid functional annotation tool that uses the extensive orthology data from the EggNOG database to assign functional categories to novel protein sequences. This tool is instrumental in enriching genomic data with functional insights, which is crucial for understanding the biological roles of genes and proteins.
@@ -179,7 +179,7 @@ I wrote a shell script named eggnomapper_script.sh to submit a job on the UPPMAX
 
 The use of EggNOG-mapper significantly from BRAKER by adding functional annotations. This approach not only streamlines the genomic annotation pipeline but also enriches the biological interpretations of the genomic data, making it a vital step in genomic projects aiming to understand the functional dynamics of newly sequenced genomes.
 
-#Read counts
+### Read counts
 **Htseq**
 The software Htseq was used to count the number of reads mapped against annotated genes. Htseq was pivotal for exploring differential gene expression between tissue types and specific durian varieties, especially fruiting (aril) and non-fruiting (leaf, root, stem) tissues.
 HTSeq-Count was executed for each BAM file, representing different tissue types. The command specified parameters such as the format of the input files, the non-stranded nature of the data, and identifiers for genes within the GFF file. This setup ensured that the read counts were accurately mapped to genes based on the provided annotations. 
@@ -207,7 +207,7 @@ The result from Htseq was the distribution of counts per gene.I have given an ex
 Figure 7 - Example of Htseq output
 
 
-#Differential Expression Analysis
+### Differential Expression Analysis
 **Differential Expression Analysis-DESeq2**
 Deseq2 is a package in R that was used to extract statistical components from the result of Htseq to be able to visualize the differential expression in tissue types and specific durian varieties, especially fruiting (aril) and non-fruiting (leaf, root, stem) tissues. The package was used to perform differential expression analysis, use principal component analysis (PCA) and heat maps for all genes. The R script for running Deseq2 can be found under 'code' on this GitHub.
 
