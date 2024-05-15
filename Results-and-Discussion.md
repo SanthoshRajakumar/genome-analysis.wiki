@@ -213,7 +213,7 @@ Deseq2 is a package in R that was used to extract statistical components from th
 
 ![heatmap](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/d088a9a4-4297-4e35-9ca0-dd78c14ef6f0)
 
-The analysis was centered around exploring the expression patterns of the top 20 most expressed genes, visualized through a heatmap. This approach provides insights into gene functions related to different tissue types and specific durian varieties.
+The analysis was centered around exploring the expression patterns of the top 20 most expressed genes, visualized through a heatmap. This approach provides insights into gene functions related to different tissue types and specific durian varieties.The depth of the color shows how over or underexpressed the gene is, where red is over and blue is under, which means that white is average.  It's clear that there are some genes that are highly expressed in aril, and not in the other plant parts, also the other way around.
 
 The heat map shows strong differences in expression between fruit and non-fruit tissues. This is self-explanatory; as an aril, the fruit part has very different catabolic pathways and comes later in the plant growth cycle. All models correspond to an annotated gene.
 
