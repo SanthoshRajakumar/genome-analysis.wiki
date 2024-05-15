@@ -30,7 +30,8 @@ Transcriptomic data: The transcription analysis was made from Illumina reads of 
 
 **Pipeline**
 
-![DNA raw data](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/9719d996-bd28-4f5c-b45c-4cc9f0fa617c)
+![DNA raw data (1)](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/0e7f637a-8056-4483-869e-d4b1773d7281)
+
 
 A brief overview of the project workflow can be seen in Figure 1.
 
@@ -70,10 +71,10 @@ Alignment - BWA | 1h (2 cores) | 7/4
 Assembly correction - Pilon | 30min (2 cores) | 8/4
 Masking-Repeatmasker | 30 mins (4 cores) | 8/4
 Assembly quality assessment - Quast | 15 min (1 cores) | 9/4
-RNA mapping/alignment - STAR | 15 min (8 cores) | 10/4
-Annotation - Braker | 1 h (2 cores) | 10/4
-Counts- Htseq | 5min (1 core) | 14/4
-Differential expression analyses-DEseq2 | Few minutes | 15/4
+RNA mapping/alignment - STAR | 15 min (8 cores) | 11/4
+Annotation - Braker | 1 h (2 cores) | 19/4
+Counts- Htseq | 5min (1 core) | 1/5
+Differential expression analyses-DEseq2 | Few minutes | 6/5
 
 </div></b>
 
