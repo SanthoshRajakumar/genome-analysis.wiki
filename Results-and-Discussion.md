@@ -43,6 +43,7 @@ Untrimmed
 SRR6040095_scaffold_06.1.fastq.gz, SRR6040095_scaffold_06.2.fastq.gz - aril 
 
 ## **Pre processing and Quality Controls**
+
 **FastQC**
 
 I worked on the untrimmed DNA and trimmed RNAseq data called Scaffold06 and I created soft links to my home folder /home/sara1634/genome-analysis
@@ -64,8 +65,7 @@ FIGURE2:FastQC report after trimming
 
 The preprocessing using trimmomatic performed on the data appears to be effective in removing lower-quality bases without significantly affecting the total number of reads or the overall integrity of the data. 
 
-
-### **Flye**
+**Flye**
 
 The assembly was carried out with software called Flye. Flye is a de novo assembler for long reads (PacBio and Nanopore). It can be used on any genome, from small bacterial genomes to large eukaryotic genome assemblies.Flye is designed to assemble large genomes by producing high-quality contiguous sequences. Flye operates through several stages, including error correction, disjoint assembly, and repeat resolution to achieve consensus sequences.
 I chose the Flye assembler for its robust handling of long reads and its specialized algorithms for resolving repetitive regions. Flye's ability to construct accurate and contiguous assemblies from long reads makes it ideal for complex genomes. Moreover, Flye automatically manages computational resources, efficiently scaling to use available resources, which ensures optimal use of hardware during the assembly process.
@@ -76,6 +76,8 @@ flye --pacbio-raw /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/pacbio
 --genome-size 30m \
 --out-dir /home/sara1634/genome-analysis/results/flye_results \
 --threads 4
+
+### ALIGNMENT AND ASSEMBLY IMPROVEMENT
 
 **BWA**
 
