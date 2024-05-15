@@ -219,9 +219,26 @@ The heat map shows strong differences in expression between fruit and non-fruit 
 
 One gene that drew my attention was g475, which was very highly expressed in MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. 
 
+A possible reason for this could be that some of the functional annotations found on NCBI could be wrong. Many of these annotations also said that it coded for "like"-function to what was thought so probably there is a lot more interesting to be discovered in the functional annotating part.
+
 PCA
 
 ![PCA](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/7b893ca3-cce7-4710-bc19-007d93cb768f)
+
+Principal Component Analysis (PCA) was used to explore the variation in gene expression across different tissues in different varieties of durian, namely Musang King and Monthong. PCA reduces the dimensionality of large data and retains the most significant variance to identify patterns. Each point on the plot corresponds to a specific tissue sample, with its position determined by the first two principal components (PC1 and PC2), which tells about the major variances in the data.
+
+PC1 explains 65% of the variance, capturing the major differences among the samples. PC2 accounts for 22% of the variance.
+Both aril samples, Musang King Aril and Monthong Aril (red and blue dots), are separated along PC1 from leaf, root and stem, which indicates there is unique expression of genes in the arils compared to other tissues.
+
+Musang king non-fruit tissues, i.e. (leaf, root, stem)-(green, orange, and purple dots) cluster closer together depicting more similar gene expression profiles. However, they are along PC2, indicating differences in gene expression that could be related to their specific functions and environments.
+
+
+There is a clear difference between the arils and the other tissues, which explains the significant metabolic and developmental differences between these tissue types. For example, genes involved in fruit development, aroma synthesis, and ripening could be driving the distinct clustering of the aril samples.
+The spread along PC2, particularly among the non-fruit tissues, might reflect gene expression differences related to specific physiological roles, such as photosynthesis in leaves, nutrient absorption in roots, and structural functions in stems.
+Potential for Further Research:
+
+The PCA suggests specific genes or pathways that may be active exclusively in the aril tissues, which could be linked to traits like the unique flavor and aroma of Durian fruits. Investigating these genes could provide insights into the biochemical pathways that contribute to these important traits.
+The variability observed in Monthong aril samples invites further investigation into potential subtypes or phenotypic variations within this variety that could affect fruit quality and commercial value.
 
 VOLCANO PLOT
 
