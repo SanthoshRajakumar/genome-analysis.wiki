@@ -63,7 +63,7 @@ In this project, I worked in Scaffold 06, and I created soft links to my home fo
 The first step was to check the quality of the sequence read data that we got from sequencing technologies such as Illumina and Pacbio.
 So I used tools like Trimmomatic and FastQC.
 
-Trimmomatic is a fast, multithreaded command-line tool that is used to trim and crop Illumina (FASTQ) data as well as remove adapters.
+Trimmomatic is a multithreaded command-line tool that is used to trim and crop Illumina (FASTQ) data as well as remove adapters.
 FASTQC is a software tool that provides a report about the quality of the raw data that is obtained from sequencing technologies.
 
 From the transcriptome data, there are untrimmed and trimmed data.The trimmed reads that had been provided had already been trimmed. The quality of the untrimmed data was assessed before trimming with FastQC: 
@@ -85,7 +85,7 @@ The preprocessing using trimmomatic performed on the data appears to be effectiv
 **Flye**
 
 The assembly was carried out with software called Flye. Flye is a de novo assembler for long reads (PacBio and Nanopore). It can be used on any genome, from small bacterial genomes to large eukaryotic genome assemblies.Flye is designed to assemble large genomes by producing high-quality contiguous sequences. Flye operates through several stages, including error correction, disjoint assembly, and repeat resolution to achieve consensus sequences.
-I chose the Flye assembler for its robust handling of long reads and its specialized algorithms for resolving repetitive regions. Flye's ability to construct accurate and contiguous assemblies from long reads makes it ideal for complex genomes. Moreover, Flye automatically manages computational resources, efficiently scaling to use available resources, which ensures optimal use of hardware during the assembly process.
+I chose the Flye assembler for its robust handling of long reads and its specialized algorithms for resolving repetitive regions. Moreover, Flye automatically manages computational resources, efficiently scaling to use available resources, which ensures optimal use of hardware during the assembly process.
 
 The shell script that I ran for flye assembly is in the code section of this git with the name 'flye_script.sh' and the main command for running the command is as below:
 
