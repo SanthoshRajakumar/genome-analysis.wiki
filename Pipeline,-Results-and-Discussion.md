@@ -262,8 +262,9 @@ Figure 7: Heatmap
 
 The analysis was to explore the expression patterns of the top 20 most expressed genes, visualized through a heatmap. The depth of the color shows how highly or poorly expressed the gene is, where red is highly expressed and blue is underexpressed.  It's clear that there are some genes that are highly expressed in aril and not in the other plant parts, or the other way around.
 
-One gene that caught my eye was g475, which was very highly expressed in MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. I did not find the exact function of g475 as there was no data regarding it in the functional annotation result. This might be due to the sequence for g475 may not have shown significant homology to any of the sequences in the databases, or could be a novel or highly divergent protein that hasn't been discovered yet.
+One gene that caught my eye was g475, which was very highly expressed in MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. I did not find the exact function of g475 as there was no data regarding it in the functional annotation result. This might be due to the sequence for g475 may not have shown significant homology to any of the sequences in the databases, or it could be a novel or highly divergent protein that hasn't been discovered yet.
 
+![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/d4156a9d-2b26-4714-abcf-3e74b8c82a76)
 
 **PCA**
 
@@ -305,6 +306,10 @@ In the upper left quadrant, these genes are both significantly downregulated and
 The red points, near zero, indicate genes that do not differ significantly.
 
 Genes that appear on the far right and far left indicate large upregulation and downregulation, respectively. these genes could be the important ones that are responsible for the unique characteristics (taste,smell) of the aril (fruit durian).These genes might be prime candidates for further research. 
+
+**Conclusion:**
+
+Overall, working with the durian genome was enjoyable, and the obstacles encountered along the way were informative. Though I did not find the same proteins as mentioned in the paper, e.g., proteins involved in sulfur pathways giving the fruit its distinct flavor and smell. I am happy for doing all the steps involved in the project, from  assembly to annotation and finding the Differential expressed genes.
 
 
 
