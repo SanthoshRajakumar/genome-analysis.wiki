@@ -171,6 +171,41 @@ I wrote a shell script named eggnomapper_script.sh to submit a job on the UPPMAX
 
 The use of EggNOG-mapper significantly from BRAKER by adding functional annotations. This approach not only streamlines the genomic annotation pipeline but also enriches the biological interpretations of the genomic data, making it a vital step in genomic projects aiming to understand the functional dynamics of newly sequenced genomes.
 
-**Differential Expression Analysis - Htseq and DESeq2**
 
+**Htseq**
+The software Htseq was used to count the number of reads mapped against annotated genes. Htseq was pivotal for exploring differential gene expression between tissue types and specific durian varieties, especially fruiting (aril) and non-fruiting (leaf, root, stem) tissues.
+HTSeq-Count was executed for each BAM file, representing different tissue types. The command specified parameters such as the format of the input files, the non-stranded nature of the data, and identifiers for genes within the GFF file. This setup ensured that the read counts were accurately mapped to genes based on the provided annotations. 
+Here's an example of how I ran HTSeq-Count for one of the samples:
+htseq-count -f bam -s no -t gene -i gene_id $BAM_DIR/SRR6040092_scaffold_06_Aligned.sortedByCoord.out.bam $GFF_FILE > $OUTPUT_DIR/SRR6040092_counts.txt
+The output files, like SRR6040092_counts.txt, contained the counted reads aligned against each annotated gene. For clarity and further analysis, I renamed the output data columns to reflect the tissue type and specific Durian variety, such as MUSANGKINGLEAF for leaf tissue of the Musang King variety. This renaming aids in subsequent data analysis, particularly when comparing expressions across samples and conditions.
+
+As I was interested in comparing the differential expression in different tissue types and specific Durian varieties, the files run in Htseq were:
+
+SRR6040092_counts <- "MUSANGKINGLEAF"
+SRR6040093_counts <- "MUSANGKINGROOT"
+SRR6040096_counts <- "MUSANGKINGSTEM" 
+SRR6040094_counts <- "MUSANGKINGARIL1"
+SRR6040095_counts <- "MUSANGKINGARIL2"
+SRR6040097_counts <- "MUSANGKINGARIL3"
+SRR6156066_counts <- "MONTHONGARIL1"
+SRR6156067_counts <- "MONTHONGARIL2"
+SRR6156069_counts <- "MONTHONGARIL3"
+The script for running Htseq can be found under 'analysis' on GitHub.
+
+The result from Htseq was the distribution of counts per gene.I have given an example of the output from Htseq.
+
+![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/65c106b6-e072-4282-8af9-f557bbe68408)
+
+Figure 7 - Example of Htseq output
+
+
+
+**Differential Expression Analysis-DESeq2**
+Deseq2 is a package in R that was used to extract statistical components from the result of Htseq to be able to visualize the differential expression in tissue types and specific durian varieties, especially fruiting (aril) and non-fruiting (leaf, root, stem) tissues. The package was used to perform differential expression analysis, use principal component analysis (PCA) and heat maps for all genes. The R script for running Deseq2 can be found under 'code' on this GitHub.
+
+The analysis was centered around exploring the expression patterns of the top 20 most expressed genes, visualized through a heatmap. This approach provides insights into gene functions related to different tissue types and specific durian varieties.
+
+The heat map shows strong differences in expression between fruit and non-fruit tissues. This is self-explanatory; as an aril, the fruit part has very different catabolic pathways and comes later in the plant growth cycle. All models correspond to an annotated gene.
+
+One gene that drew my attention was g475, which was very highly expressed in the MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. 
 
