@@ -192,6 +192,9 @@ STAR --runThreadN 6 \
      --genomeSAindexNbases 11 
 The main script for running Star is STAR1_script.sh, which is in the code section of the github.
 
+![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/ea783ce4-bfcd-4bef-b939-a5fecc99f68d)
+
+
 ### Annotation
 
 **Braker**
@@ -307,7 +310,7 @@ The red points, near zero, indicate genes that do not differ significantly.
 
 Genes that appear on the far right and far left indicate large upregulation and downregulation, respectively. these genes could be the important ones that are responsible for the unique characteristics (taste,smell) of the aril (fruit durian).These genes might be prime candidates for further research. 
 
-**Conclusion:**
+### **Conclusion:**
 
 Overall, working with the durian genome was enjoyable, and the obstacles encountered along the way were informative. Though I did not find the same proteins as mentioned in the paper, e.g., proteins involved in sulfur pathways giving the fruit its distinct flavor and smell. I am happy for doing all the steps involved in the project, from  assembly to annotation and finding the Differential expressed genes.
 
