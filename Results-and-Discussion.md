@@ -127,8 +127,8 @@ This figure depicts that the assembly has good continuity with apt N50 and L75 v
 Despite the presence of large contigs, the relatively high total number of contigs (537) suggests there may still be room to reduce fragmentation.
 
 The second Quast report shows very similar metrics to the first, with minor adjustments in total length and N50 which is due to the pilon correction.The stability in key metrics like the number of contigs, L75, and the size of the largest contig suggest that the overall architecture of the assembly has not changed significantly.
-Both assemblies appear to be of high quality, with large contigs, good coverage, and high accuracy as indicated by the lack of mismatches.
-The cummulative plot shows that we have very few long contigs that make up a large amount of the the assembly and a lot of short contigs . The reason for this can be due to specific regions containing a lot of repetitive sequences.
+Both assemblies appear to be of high quality, with large contigs, good coverage, and high accuracy, as indicated by the lack of mismatches.
+The cummulative plot shows that we have very few long contigs that make up a large amount of the assembly and a lot of short contigs . The reason for this can be due to specific regions containing a lot of repetitive sequences.
 
 **RepeatMasker**
 
@@ -207,5 +207,5 @@ The analysis was centered around exploring the expression patterns of the top 20
 
 The heat map shows strong differences in expression between fruit and non-fruit tissues. This is self-explanatory; as an aril, the fruit part has very different catabolic pathways and comes later in the plant growth cycle. All models correspond to an annotated gene.
 
-One gene that drew my attention was g475, which was very highly expressed in the MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. 
+One gene that drew my attention was g475, which was very highly expressed in MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. 
 
