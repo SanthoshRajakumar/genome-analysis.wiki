@@ -1,6 +1,4 @@
 
-
-
 **Overview of the project**
 
 The goal is to replicate the study "The draft genome of tropical fruit durian (Durio zibethinus)" focusing on understanding the genetic makeup of the durian fruit, which is significant due to its economic impact in China and Southeast Asia.
@@ -63,10 +61,11 @@ Genomic data: For the genome assembly, PacBio reads together with Illumina reads
 
 In this project, I worked in Scaffold 06, and I created soft links to my home folder, /home/sara1634/genome-analysis.
 The first step was to check the quality of the sequence read data that we got from sequencing technologies such as Illumina and Pacbio.
-so I used tools like Trimmomatic and FastQC.
+So I used tools like Trimmomatic and FastQC.
 
-Trimmomatic is a fast, multithreaded command line tool that is used to trim and crop Illumina (FASTQ) data as well as remove adapters.
-FASTQC is a software tool which provides the report about the quality of the raw data which is obtained from the sequencing technologies
+Trimmomatic is a fast, multithreaded command-line tool that is used to trim and crop Illumina (FASTQ) data as well as remove adapters.
+FASTQC is a software tool that provides a report about the quality of the raw data that is obtained from sequencing technologies.
+
 From the transcriptome data, there are untrimmed and trimmed data.The trimmed reads that had been provided had already been trimmed. The quality of the untrimmed data was assessed before trimming with FastQC: 
 
 ![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/2488ee42-c995-45d3-92aa-73bd2f3e0d5b)
@@ -74,8 +73,6 @@ From the transcriptome data, there are untrimmed and trimmed data.The trimmed re
 FIGURE1:FastQC report before trimming
 
 The FastQC of the untrimmed file provides several insights into the quality of the sequencing data. The sequencing run has produced a high volume of data with generally good quality, but we can see that at the ends of the reads, the quality diminishes, and there is a high possibility of Illumina adapters.
-
-
 
 ![image](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/e020b90e-0de1-48b7-b47f-b15b50038cf5)
 
