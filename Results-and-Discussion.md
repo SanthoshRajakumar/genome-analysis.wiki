@@ -203,9 +203,20 @@ Figure 7 - Example of Htseq output
 **Differential Expression Analysis-DESeq2**
 Deseq2 is a package in R that was used to extract statistical components from the result of Htseq to be able to visualize the differential expression in tissue types and specific durian varieties, especially fruiting (aril) and non-fruiting (leaf, root, stem) tissues. The package was used to perform differential expression analysis, use principal component analysis (PCA) and heat maps for all genes. The R script for running Deseq2 can be found under 'code' on this GitHub.
 
+![heatmap](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/d088a9a4-4297-4e35-9ca0-dd78c14ef6f0)
+
 The analysis was centered around exploring the expression patterns of the top 20 most expressed genes, visualized through a heatmap. This approach provides insights into gene functions related to different tissue types and specific durian varieties.
 
 The heat map shows strong differences in expression between fruit and non-fruit tissues. This is self-explanatory; as an aril, the fruit part has very different catabolic pathways and comes later in the plant growth cycle. All models correspond to an annotated gene.
 
 One gene that drew my attention was g475, which was very highly expressed in MUSANGKINGARIL1 and MUSANGKINGARIL2 and off in the non-fruit tissues. This could be the gene responsible for the expression of compounds that give the durian fruit it's sulfury, onion-like smell. These genes need not be in the other non-fruit parts and hence are not expressed in the leaf, stem, or root. 
+
+PCA
+
+![PCA](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/7b893ca3-cce7-4710-bc19-007d93cb768f)
+
+VOLCANO PLOT
+
+![VOLACNO](https://github.com/SanthoshRajakumar/genome-analysis/assets/140490852/73b8a564-4e1e-4519-82fd-4925f4f8df52)
+
 
