@@ -92,7 +92,7 @@ bwa mem /home/sara1634/genome-analysis/results/flye_results/assembly.fasta \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.1P.fastq.gz \
 /home/sara1634/genome-analysis/raw_data/4_Tean_Teh_2017/illumina_data/SRR6058604_scaffold_06.2P.fastq.gz > /home/sara1634/genome-analysis/results/bwa_results/bwa_mapping_scaffold6.sam
 
-#Assembly improvement
+#### Assembly improvement
 **Pilon**
 
 The program Pilon was used for correction of the assembly.Pilon helps polish the assembly. It corrected my genome assembly by detecting variants of multiple sizes including large insertions and deletions that could have prevailing. The Pilon bash code is in the pilon_script.sh file in the 'Code' section.
