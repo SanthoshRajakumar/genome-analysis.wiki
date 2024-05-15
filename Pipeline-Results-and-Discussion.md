@@ -110,7 +110,7 @@ Overall, the assembly seems to be of good quality.
 ## Alignment
 **BWA**
 
-After the assembly the software BWA was used to align the Illumina reads to the PacBio assembly. The assembly file was indexed. It is a software package that maps low-divergent sequences to a much larger reference genome that it has built in. BWA outputs alignment in sam format.I gave in the PacBio contigs and Illumina files all in FASTQ format as input to the BWA aligner.
+After the assembly the software BWA was used to align the Illumina reads to the PacBio assembly. The assembly file was indexed. It is a software package that maps low-divergent sequences to a much larger reference genome that it has built in. BWA outputs alignment in sam format.I gave in the PacBio contigs and Illumina files, all in FASTQ format, as input to the BWA aligner.
 
 The following is my BWA command: bwa index /home/sara1634/genome-analysis/results/flye_results/assembly.fasta
 
