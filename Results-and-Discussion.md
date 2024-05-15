@@ -130,9 +130,47 @@ The second Quast report shows very similar metrics to the first, with minor adju
 Both assemblies appear to be of high quality, with large contigs, good coverage, and high accuracy as indicated by the lack of mismatches.
 The cummulative plot shows that we have very few long contigs that make up a large amount of the the assembly and a lot of short contigs . The reason for this can be due to specific regions containing a lot of repetitive sequences.
 
+**RepeatMasker**
+
+RepeatMasker is a program that screens DNA sequences and detects repeats and low complexity regions. In order to predict genes accurately in a novel genome, the genome should be masked for repeats. There are two types of masking on DNA sequences, softmasking (i.e. putting repeat regions into lowercase letters and all other regions into uppercase letters) and hardmasking (i.e. replacing letters in repetitive regions by the letter N for an unknown nucleotide). 
+
+I ran repeatmasker for masking repeats with the following command: RepeatMasker -species durian -pa 4 -gff -dir /home/sara1634/genome-analysis/results/repeatmasker_results /home/sara1634/genome-analysis/results/pilon_results/pilon_improved_scaffold6.fasta
+
+The repeatmasker bash code is in the repeat_masker_script.sh file in the 'Code' section.
+
+**STAR**
+
+STAR Spliced Transcripts Alignment to a Reference (STAR) is a highly efficient RNA-seq read mapper. It detects splice-junctions between exons and fusion reads.STAR is particularly effective at discovering splice junctions without relying on gene model annotations, making it useful for studies in non-model organisms or novel transcript discovery.STAR utilizes an advanced algorithm that combines a seed-and-extend approach with a fast and memory-efficient mapping process. 
+I used STAR for mapping the transcriptome to the corrected assembly from pilon.
+Necessary indices were generated for genome alignment using the STAR aligner, a common preprocessing step in RNA-seq data analysis.Indexing creates a data structure that allows the alignment software to quickly locate the positions of short sequence reads within the larger reference genome. Without indexing, the aligner would have to scan the entire reference genome for each read to find potential matches, which is computationally intensive. The command used was: GENOME_DIR="/home/sara1634/genome-analysis/results/genome_dir_star"
+FASTA_FILE="/home/sara1634/genome-analysis/results/repeatmasker_results/pilon_improved_scaffold6.fasta.masked"
+STAR --runThreadN 6 \
+     --runMode genomeGenerate \
+     --genomeDir $GENOME_DIR \
+     --genomeFastaFiles $FASTA_FILE \
+     --genomeSAindexNbases 11 
+
+**Braker**
+Annotation is done to figure out the function of our genes. 
+I implemented the BRAKER gene prediction pipeline to annotate a novel genome using a combination of RNA-seq data and a reference genome assembly. It integrates GeneMark-ET and AUGUSTUS, which efficiently utilize both data.
+Setting up BRAKER on UPPMAX included steps like AUGUSTUS configuration, GeneMarkkey setup, loading of necessary modules,proper setup of directory permissions and software paths, and software path configuration.Following the outlined steps ensures that the Braker pipeline runs smoothly.
+To run BRAKER effectively on the UPPMAX cluster, I configured a batch script, which is in the code section of this git with the name 'braker_script.sh'.I executed BRAKER using a loop over multiple BAM files.The guide/pipeline used to run maker can be found here: https://github.com/Gaius-Augustus/BRAKER#running-braker. After running Braker, I got augustus.hints.gff and augustus.hints.gtf files-providing extensive information on gene locations, exon-intron structure, and UTRs.
+Using BRAKER allowed me to produce a detailed and reliable set of gene annotations for the durian genome. The output from BRAKER has paved the way for further analyses, including protein function prediction.
 
 
 
+**eggNOGmapper**
 
+I employed the EggNOG-mapper tool for functional annotation of protein sequences derived from the BRAKER gene prediction results. EggNOG-mapper is a rapid functional annotation tool that uses the extensive orthology data from the EggNOG database to assign functional categories to novel protein sequences. This tool is instrumental in enriching genomic data with functional insights, which is crucial for understanding the biological roles of genes and proteins.
+
+EggNOG-mapper assigns putative functions to proteins based on known orthologous groups.
+Helps in the discovery of potential pathways and interaction networks in which these proteins may be involved.
+Supports comparative genomics studies by identifying conserved elements across different species.The output from EggNOG-mapper includes annotated protein sequences with associated functional predictions. This includes COG categories, predicted protein functions, associated pathways, and potential protein domains. 
+
+I wrote a shell script named eggnomapper_script.sh to submit a job on the UPPMAX cluster.The execution of EggNOG-mapper was initiated with the following command:emapper.py -i /home/sara1634/genome-analysis/analysis/braker/durian/cleaned_output_proteins.fasta -o /home/sara1634/genome-analysis/analysis/braker/durian/eggnomaper_results/Durian_annotation --itype proteins -m diamond
+
+The use of EggNOG-mapper significantly from BRAKER by adding functional annotations. This approach not only streamlines the genomic annotation pipeline but also enriches the biological interpretations of the genomic data, making it a vital step in genomic projects aiming to understand the functional dynamics of newly sequenced genomes.
+
+**Differential Expression Analysis - Htseq and DESeq2**
 
 
